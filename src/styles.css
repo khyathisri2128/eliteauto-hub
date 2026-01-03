@@ -1,0 +1,813 @@
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #ffffff;
+    color: #111111;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: #ffffff;
+    color: #111111;
+}
+
+
+/* ================================
+   ELITE NAVBAR
+================================ */
+.elite-navbar {
+    background: linear-gradient(180deg, #020617, #0f172a);
+    padding: 14px 0;
+    border-bottom: none;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Prevent content hiding under fixed navbar */
+body {
+    padding-top: 72px;
+}
+
+/* Brand */
+.elite-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    color: #ffffff !important;
+}
+
+/* Car icon */
+.elite-car {
+    margin: 0 6px;
+    color: #facc15;
+    font-size: 1.35rem;
+    animation: elite-car-entry 0.8s ease-out;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+@keyframes elite-car-entry {
+    from {
+        transform: translateX(-6px) scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.elite-brand:hover .elite-car {
+    transform: translateX(5px) scale(1.08);
+    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.6));
+}
+
+/* Navbar links */
+.elite-navbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+    position: relative;
+    text-decoration: none;
+}
+
+/* Active underline */
+.elite-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 3px;
+    background-color: #facc15;
+    transition: width 0.3s ease;
+}
+
+.elite-navbar .nav-link.active::after {
+    width: 100%;
+}
+
+/* Remove dropdown caret */
+.elite-navbar .dropdown-toggle::after {
+    display: none !important;
+}
+
+/* Toggler */
+.elite-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.elite-navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* ================================
+   PROFILE ICON
+================================ */
+.profile-trigger {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.profile-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #facc15, #eab308);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-trigger:hover .profile-avatar {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.6);
+}
+
+/* Dropdown */
+.profile-dropdown {
+    width: 260px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================
+   CAR CARDS
+================================ */
+.car-card {
+    cursor: pointer;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+}
+
+.car-card-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .car-card-img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 576px) {
+    .car-card-img {
+        height: 180px;
+    }
+}
+
+/* ================================
+   ELITE INFO CARDS
+================================ */
+.elite-info-section {
+    background: radial-gradient(circle at top, #111827 0%, #020617 70%);
+}
+
+.elite-info-card {
+    height: 100%;
+    padding: 42px 34px;
+    border-radius: 26px;
+    background-clip: padding-box;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.elite-info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+
+.gradient-one {
+    background: linear-gradient(145deg, #1f2937, #374151);
+}
+
+.gradient-two {
+    background: linear-gradient(145deg, #312e81, #4338ca);
+}
+
+.gradient-three {
+    background: linear-gradient(145deg, #065f46, #047857);
+}
+
+.elite-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 26px;
+    color: #facc15;
+}
+
+.elite-info-card h3 {
+    color: #ffffff;
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+.elite-info-card p {
+    color: #e5e7eb;
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.elite-info-card a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   ELITE FOOTER – FINAL FIXED VERSION
+===================================== */
+
+.elite-footer {
+    background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+    color: #e5e7eb;
+    padding: 64px 0 24px;
+}
+
+/* Container safety */
+.elite-footer .container {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* Headings */
+.elite-footer h5,
+.elite-footer h6 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* Paragraph – force visibility */
+.elite-footer p {
+    color: #cbd5f5 !important;
+    line-height: 1.7;
+    max-width: 420px;
+}
+
+/* Override Bootstrap muted ONLY in footer */
+.elite-footer .text-muted {
+    color: #cbd5f5 !important;
+}
+
+/* Links */
+.footer-link {
+    color: #cbd5f5;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Lists */
+.elite-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.elite-footer ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #cbd5f5;
+    word-break: break-word;
+}
+
+/* ================= SOCIAL ICONS ================= */
+
+.social-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.social-icon:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-4px);
+}
+
+/* Social container */
+.elite-footer .social-wrapper,
+.elite-footer .d-flex {
+    display: flex;
+    gap: 14px;
+}
+
+/* ================= DIVIDER ================= */
+
+.elite-footer .border-top {
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ================= COPYRIGHT ================= */
+
+.elite-footer .copyright,
+.elite-footer .small {
+    color: #cbd5f5 !important;
+    font-size: 0.9rem;
+}
+
+/* =====================================
+   RESPONSIVENESS
+===================================== */
+
+/* -------- TABLET -------- */
+@media (max-width: 991px) {
+    .elite-footer .row>div {
+        margin-bottom: 32px;
+    }
+
+    .elite-footer p {
+        max-width: 100%;
+    }
+
+    .elite-footer .d-flex {
+        justify-content: center;
+    }
+}
+
+/* -------- MOBILE -------- */
+@media (max-width: 768px) {
+    .elite-footer {
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    /* Force full width columns */
+    .elite-footer .col-6 {
+        width: 100%;
+    }
+
+    .elite-footer ul li {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .elite-footer p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .elite-footer .d-flex {
+        justify-content: center;
+    }
+}
+
+/* -------- SMALL MOBILE -------- */
+@media (max-width: 576px) {
+
+    .elite-footer h5,
+    .elite-footer h6 {
+        font-size: 1.1rem;
+    }
+
+    .elite-footer p,
+    .elite-footer ul li {
+        font-size: 0.92rem;
+    }
+}
+
+/* =====================================
+   TABLET LAYOUT FIX (768px – 991px)
+===================================== */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    /* Force clean 2x2 grid */
+    .elite-footer .row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .elite-footer .row>div {
+        width: 50% !important;
+        max-width: 50% !important;
+        margin-bottom: 32px;
+    }
+
+    /* Brand section full width on top */
+    .elite-footer .row>div:first-child {
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center;
+    }
+
+    .elite-footer p {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 520px;
+    }
+
+    /* Center social icons properly */
+    .elite-footer .d-flex {
+        justify-content: center !important;
+    }
+}
+
+/* =====================================
+   MOBILE FINAL FIX (<768px)
+===================================== */
+
+@media (max-width: 767px) {
+
+    .elite-footer {
+        text-align: center;
+    }
+
+    .elite-footer .row>div {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .elite-footer ul li {
+        justify-content: center;
+    }
+
+    .elite-footer .d-flex {
+        justify-content: center !important;
+    }
+}
+
+/* =====================================
+   FORCE CENTER SOCIAL ICONS (TABLET)
+===================================== */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    /* Social column center fix */
+    .elite-footer .col-md-3 .d-flex,
+    .elite-footer .social-wrapper {
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100%;
+    }
+}
+
+/* ================================
+   LOGIN PAGE – FULL HEIGHT FIX
+================================ */
+
+.login-page {
+    min-height: calc(100vh - 72px);
+    /* navbar height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+
+    background:
+        radial-gradient(circle at top right,
+            rgba(56, 189, 248, 0.15),
+            transparent 45%),
+        radial-gradient(circle at bottom left,
+            rgba(168, 85, 247, 0.18),
+            transparent 50%),
+        linear-gradient(135deg,
+            #020617 0%,
+            #0f172a 40%,
+            #111827 70%,
+            #020617 100%);
+}
+
+
+/* ================================
+   LOGIN CARD
+================================ */
+
+.login-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 34px 30px;
+    width: 100%;
+    max-width: 420px;
+
+    /* Luxury shadow */
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Title */
+.login-card h4 {
+    color: #020617;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Inputs */
+.login-card .form-control {
+    height: 46px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* Button */
+.login-card .btn-dark {
+    height: 46px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* ================================
+   RESPONSIVENESS
+================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .login-page {
+        padding: 16px;
+    }
+
+    .login-card {
+        padding: 24px 18px;
+    }
+
+    .login-card h4 {
+        font-size: 1.25rem;
+    }
+}
+
+/* ================================
+   LOGIN PAGE – FOOTER GAP FIX
+   (ONLY affects login page)
+================================ */
+
+/* Remove footer top margin ONLY on login page */
+.login-page+footer {
+    margin-top: 0 !important;
+}
+
+/* Ensure login page fills screen so footer sticks cleanly */
+.login-page {
+    min-height: calc(100vh - 72px);
+    /* navbar height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================================
+   REGISTER PAGE – FOOTER GAP FIX
+   (ONLY affects register page)
+================================ */
+
+/* Remove footer top margin ONLY after register page */
+.register-page+footer {
+    margin-top: 0 !important;
+}
+
+/* Ensure register page fills viewport cleanly */
+.register-page {
+    min-height: calc(100vh - 72px);
+    /* navbar height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ================================
+   HERO SECTION FIX (RESPONSIVE)
+================================ */
+.about-hero {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)),
+        linear-gradient(135deg, #0b0f1a, #111827);
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+/* Hero text container */
+.about-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Heading */
+.about-hero h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Sub text */
+.about-hero p {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    color: #e5e7eb;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* ================================
+   ABOUT HERO – COMPACT & RESPONSIVE
+================================ */
+.about-hero {
+    position: relative;
+    min-height: 40vh;
+    /* ⬅ reduced from 60vh */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)),
+        linear-gradient(135deg, #0b0f1a, #111827);
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .about-hero {
+        min-height: 32vh;
+        padding: 2.5rem 1rem;
+    }
+}
+
+/* ================================
+   ABOUT FEATURES – PREMIUM UI
+================================ */
+.feature-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #facc15, #eab308);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 1.6rem;
+}
+
+/* Mobile spacing */
+@media (max-width: 768px) {
+    .feature-card {
+        padding: 28px 20px;
+    }
+}
+
+/* ================================
+   REGISTER PAGE – FULL BACKGROUND
+   MATCHES LOGIN EXACTLY
+================================ */
+
+/* ================================
+   REGISTER PAGE – FINAL CORRECT FIX
+   SAME AS LOGIN, FOOTER VISIBLE
+================================ */
+
+/* ================================
+   REGISTER PAGE – NO WHITE GAP
+   SAME AS LOGIN
+================================ */
+/* ================================
+   REGISTER PAGE – PERFECT CENTERING
+================================ */
+
+.register-page {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg,
+            #020617,
+            #0f172a,
+            #020617);
+
+    /* 👇 balanced spacing */
+    padding-top: 40px;
+    /* navbar (72px) + small gap */
+    padding-bottom: 64px;
+    /* space above footer */
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+
+/* ================================
+   REGISTER CARD
+   SAME AS LOGIN CARD
+================================ */
+
+.register-card {
+    background: #ffffff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+
+    padding: 34px 30px;
+
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Title */
+.register-card h4 {
+    color: #020617;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Inputs */
+.register-card .form-control {
+    height: 46px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* Button */
+.register-card .btn-dark {
+    height: 46px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* ================================
+   RESPONSIVENESS
+================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .register-card {
+        padding: 28px 22px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    .register-card {
+        padding: 24px 18px;
+    }
+
+    .register-card h4 {
+        font-size: 1.25rem;
+    }
+}
